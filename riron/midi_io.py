@@ -208,7 +208,7 @@ def _parse_track(chunk: bytes, division: int, channelless_index: int) -> tuple[T
     return Track(name=track_name, notes=notes), meta
 
 
-def read_midi(path: str | Path) -> Project:
+def read_midi(path: str | Path, warnings: list[str] | None = None) -> Project:
     path = Path(path)
     if path.stat().st_size > MAX_MIDI_BYTES:
         raise MIDIError(f"MIDI ファイルが上限 {MAX_MIDI_BYTES} bytes を超えています")
@@ -260,4 +260,8 @@ def read_midi(path: str | Path) -> Project:
             project.key_tonic = table.get(sf, "C")
             project.key_mode = "minor" if mi else "major"
         break
-    return project
+    repair_warnings: list[str] = []
+    repaired = Project.from_dict(project.to_dict(), repair_warnings)
+    if warnings is not None:
+        warnings.extend(repair_warnings)
+    return repaired

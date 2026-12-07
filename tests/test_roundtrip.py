@@ -103,6 +103,26 @@ class RoundTripTest(unittest.TestCase):
             with self.assertRaises(MIDIError):
                 read_midi(path)
 
+    def test_midi_import_repairs_project_invariants(self):
+        body = b"".join([
+            b"\x00\xff\x51\x03" + (1).to_bytes(3, "big"),
+            b"\x00\xff\x58\x04" + bytes([99, 7, 24, 8]),
+            b"\x00\x90\x3c\x64",
+            b"\x83\x60\x80\x3c\x40",
+            b"\x00\xff\x2f\x00",
+        ])
+        header = b"MThd" + (6).to_bytes(4, "big") + (0).to_bytes(2, "big") + (1).to_bytes(2, "big") + (480).to_bytes(2, "big")
+        warnings = []
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "out-of-range.mid"
+            path.write_bytes(header + b"MTrk" + len(body).to_bytes(4, "big") + body)
+            loaded = read_midi(path, warnings)
+        self.assertEqual(loaded.tempo, 120.0)
+        self.assertEqual(loaded.time_signature, (4, 4))
+        self.assertEqual(project_note_tuples(loaded), [(60, 0.0, 1.0, 100)])
+        self.assertTrue(any("テンポ" in warning for warning in warnings))
+        self.assertTrue(any("拍子" in warning for warning in warnings))
+
     def test_project_repair_warns_instead_of_silent_failure(self):
         data = Project(name="broken").to_dict()
         data["tempo"] = 9999

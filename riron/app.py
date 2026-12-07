@@ -674,10 +674,11 @@ class RironApp(tk.Tk):
         if not filename:
             return
         try:
-            project = read_midi(filename)
+            warnings: list[str] = []
+            project = read_midi(filename, warnings)
             if not project.tracks:
                 project.add_track()
-            self.replace_project(project, None, [])
+            self.replace_project(project, None, warnings)
         except MIDIError as exc:
             messagebox.showerror("MIDI", str(exc), parent=self)
 
