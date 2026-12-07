@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "riron"
+version = "0.1.0"
+description = "Theory-only offline composition workstation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "shizukutanaka"}]
+dependencies = [
+  "numpy==1.26.4",
+  "sounddevice==0.4.7",
+]
+
+[project.scripts]
+riron = "riron.app:main"
+riron-cli = "riron.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["riron*"]
+
+[tool.setuptools.package-data]
+riron = ["data/theory/*.json", "data/i18n/*.json"]

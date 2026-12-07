@@ -1,0 +1,606 @@
+{
+  "pack_id": "riron.core-theory",
+  "name": "Riron 公式理論パック（西洋音楽理論の基礎）",
+  "version": 1,
+  "official": true,
+  "license": "MIT",
+  "scope_note": "明示的な規則と事実のデータのみ。既存作品・演奏・統計・学習モデルは含みません。説明文はこのプロジェクトのために書かれたものです。",
+  "entries": [
+    {
+      "id": "pitch.equal-temperament",
+      "category": "音高と音階",
+      "title": "十二平均律",
+      "domain": "音律論",
+      "summary": "1オクターブを12個の等しい半音に分ける音律。MIDIノート番号nの周波数は 440×2^((n-69)/12) Hz として計算できる。",
+      "facts": [
+        "半音は周波数比 2^(1/12)",
+        "MIDI 69 は A4=440Hz"
+      ]
+    },
+    {
+      "id": "pitch.intervals",
+      "category": "音高と音階",
+      "title": "音程",
+      "domain": "音高理論",
+      "summary": "2音の隔たり。半音数で測り、完全・長・短・増・減などの名称を持つ。和音構成と旋律進行の距離を説明する基礎単位。",
+      "facts": [
+        "完全5度は半音7個",
+        "長3度は半音4個",
+        "短3度は半音3個"
+      ]
+    },
+    {
+      "id": "scale.major",
+      "category": "音高と音階",
+      "title": "長音階",
+      "domain": "音階論",
+      "summary": "全・全・半・全・全・全・半の順で並ぶ7音音階。主音・属音・下属音を中心に機能和声を組み立てる基盤になる。",
+      "facts": [
+        "間隔: 2,2,1,2,2,2,1"
+      ]
+    },
+    {
+      "id": "scale.minor-natural",
+      "category": "音高と音階",
+      "title": "自然短音階",
+      "domain": "音階論",
+      "summary": "全・半・全・全・半・全・全の順で並ぶ7音音階。長音階の第3・6・7音を下げた関係としても説明できる。",
+      "facts": [
+        "間隔: 2,1,2,2,1,2,2"
+      ]
+    },
+    {
+      "id": "scale.church-modes",
+      "category": "音高と音階",
+      "title": "教会旋法",
+      "domain": "旋法論",
+      "summary": "同じ音列の開始音を変えて得られる音階群。Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian はそれぞれ固有の音程配置を持つ。",
+      "facts": [
+        "Dorian は自然短音階の第6音が高い",
+        "Lydian は長音階の第4音が高い",
+        "Mixolydian は長音階の第7音が低い"
+      ]
+    },
+    {
+      "id": "scale.transposition",
+      "category": "音高と音階",
+      "title": "移調",
+      "domain": "音階論",
+      "summary": "音列・旋律・和音進行の相対関係を保ったまま一定の半音数だけ上下に移す操作。度数表記は移調後も同じ機能を示せる。",
+      "facts": [
+        "完全5度上は半音7個上への移調"
+      ]
+    },
+    {
+      "id": "chord.triads",
+      "category": "和音",
+      "title": "三和音の構成",
+      "domain": "和声学",
+      "summary": "根音に3度と5度を重ねた和音。長三和音は長3度+完全5度、短三和音は短3度+完全5度、減三和音は短3度+減5度、増三和音は長3度+増5度。",
+      "facts": [
+        "C-E-G は長三和音",
+        "C-Eb-G は短三和音"
+      ]
+    },
+    {
+      "id": "chord.sevenths",
+      "category": "和音",
+      "title": "四和音の構成",
+      "domain": "和声学",
+      "summary": "三和音に7度を加えた和音。7度の種類と三和音の種類で性質が決まり、属七の和音は主和音への強い解決の方向を持つ。",
+      "facts": [
+        "属七: 長三和音+短7度",
+        "長七: 長三和音+長7度",
+        "短七: 短三和音+短7度"
+      ]
+    },
+    {
+      "id": "chord.inversions",
+      "category": "和音",
+      "title": "転回",
+      "domain": "和声学",
+      "summary": "和音の最低音を根音以外にした配置。低音の動きや声部の滑らかさを調整するために用いる。機能は根音で判断する。",
+      "facts": [
+        "第1転回は第3音が低音",
+        "第2転回は第5音が低音"
+      ]
+    },
+    {
+      "id": "chord.roman-names",
+      "category": "和音",
+      "title": "コードネームと度数表記",
+      "domain": "和声学",
+      "summary": "コードネームは根音と構成を名前で示し、度数表記は調の中での位置と機能を示す。I・IV・V は長三和音、ii・iii・vi は短三和音、vii° は減三和音が長調の基本的な対応。",
+      "facts": [
+        "長調の V は第5音を根音とする長三和音"
+      ]
+    },
+    {
+      "id": "harmony.functions",
+      "category": "和声",
+      "title": "機能和声 T/SD/D",
+      "domain": "和声学",
+      "summary": "主和音系(T)は安定、下属和音系(SD)は安定から離れる準備、属和音系(D)は主和音へ戻る緊張を作る。基本の循環は T→SD→D→T。",
+      "facts": [
+        "長調では I,vi が T 系、IV,ii が SD 系、V,vii° が D 系"
+      ]
+    },
+    {
+      "id": "harmony.cadences",
+      "category": "和声",
+      "title": "終止形",
+      "domain": "和声学",
+      "summary": "句や曲の区切りを作る和音の連なり。V→I は強い安定への解決、V→vi は期待された解決を避ける偽終止、IV→I は穏やかな終止、Dで止まる半終止は継続を示す。",
+      "facts": [
+        "完全終止の典型は V→I",
+        "偽終止の典型は V→vi"
+      ]
+    },
+    {
+      "id": "harmony.voice-leading",
+      "category": "和声",
+      "title": "声部進行の規則",
+      "domain": "対位法／和声学",
+      "summary": "各声部は滑らかに進め、並行五度・並行八度を避ける。共通音は保ち、他の音は近い音へ進めると声部の独立性と連結性を保ちやすい。",
+      "facts": [
+        "隠れて行く並行より直接の並行五度・八度を検査対象にする"
+      ]
+    },
+    {
+      "id": "harmony.nonharmonic",
+      "category": "和声",
+      "title": "非和声音",
+      "domain": "和声学",
+      "summary": "和音に属さない旋律音。経過音は和声音同士を順次で結び、刺繍音は和声音から隣へ離れて戻り、倚音は跳躍で入り順次で解決し、掛留音は前の音を残して順次で解決する。",
+      "facts": [
+        "経過音は弱拍に置くと説明しやすい"
+      ]
+    },
+    {
+      "id": "harmony.borrowed",
+      "category": "和声",
+      "title": "借用和音",
+      "domain": "和声学",
+      "summary": "同名調の短調または長調から和音を借りる手法。調の中心を保ったまま色彩を変える。第1段では知識として保持し、提案の主軸にはしない。",
+      "facts": [
+        "長調での iv は同名短調からの借用として説明できる"
+      ]
+    },
+    {
+      "id": "harmony.secondary-dominant",
+      "category": "和声",
+      "title": "副次ドミナント",
+      "domain": "和声学",
+      "summary": "主和音以外の和音を一時的な目標とみなし、その属和音を置く手法。V/V は V を目標にする。第1段では知識として保持する。",
+      "facts": [
+        "C長調で D7 は V/V になりうる"
+      ]
+    },
+    {
+      "id": "harmony.modulation",
+      "category": "和声",
+      "title": "転調",
+      "domain": "和声学",
+      "summary": "曲の途中で主音や調を移すこと。共通和音や属和音を橋渡しに使うと、移行の理由を説明しやすい。第1段では知識として保持する。",
+      "facts": [
+        "共通和音転調は2つの調に共通する和音を利用する"
+      ]
+    },
+    {
+      "id": "melody.scale-motion",
+      "category": "旋律",
+      "title": "音階内での動き",
+      "domain": "旋律論",
+      "summary": "旋律は順次進行と跳躍進行で組み立てられる。大きな跳躍の後は反対方向へ進むと輪郭を説明しやすい。和声音は拍の支点、非和声音は接続や装飾として扱う。",
+      "facts": [
+        "跳躍後の反対進行はよく用いられる説明規則"
+      ]
+    },
+    {
+      "id": "melody.motif-development",
+      "category": "旋律",
+      "title": "モチーフの展開",
+      "domain": "楽式論／旋律論",
+      "summary": "短い音型を反復、移調、拡大、縮小して展開する。変化後も元のリズムか音程の輪郭を残すと同一性を説明できる。",
+      "facts": [
+        "拡大は音価を長くする操作",
+        "縮小は音価を短くする操作"
+      ]
+    },
+    {
+      "id": "rhythm.meter",
+      "category": "リズム",
+      "title": "拍子と音価",
+      "domain": "リズム論",
+      "summary": "拍子は小節内の拍の数と単位を示す。音価は音の長さの比で、4分音符を基準に倍数・分数として計算できる。",
+      "facts": [
+        "4/4 は4分音符を1拍として4拍"
+      ]
+    },
+    {
+      "id": "rhythm.patterns",
+      "category": "リズム",
+      "title": "リズムパターンの理論分類",
+      "domain": "リズム論",
+      "summary": "均等、付点、切分、連符などは音価配置の型として分類できる。ここでは特定作品の引用ではなく、時間配置の規則として扱う。",
+      "facts": [
+        "付点音符は元の音価に半分を加える"
+      ]
+    },
+    {
+      "id": "rhythm.syncopation",
+      "category": "リズム",
+      "title": "シンコペーション",
+      "domain": "リズム論",
+      "summary": "弱い位置で始まった音を強い位置まで持続させ、拍の重心をずらす配置。期待される強拍との差として説明する。",
+      "facts": [
+        "弱拍からのタイは代表的な作り方"
+      ]
+    },
+    {
+      "id": "form.phrase-period",
+      "category": "楽式",
+      "title": "動機・楽節・楽段",
+      "domain": "楽式論",
+      "summary": "動機は最小のまとまり、楽節はひと息の句、楽段は呼応する楽節の組。前の句が問い、後の句が答える関係として構成を説明できる。",
+      "facts": [
+        "並置や反復で形式の単位を作れる"
+      ]
+    },
+    {
+      "id": "form.binary-ternary-rondo",
+      "category": "楽式",
+      "title": "二部・三部・ロンド",
+      "domain": "楽式論",
+      "summary": "二部形式はA-B、三部形式はA-B-A、ロンドは主要部分Aが副次部分を挟んで戻る形式。部分の再現と対比で全体の構造を作る。",
+      "facts": [
+        "三部形式の第3部は第1部の再現または変形再現"
+      ]
+    },
+    {
+      "id": "counterpoint.independence",
+      "category": "対位法",
+      "title": "声部の独立",
+      "domain": "対位法",
+      "summary": "複数声部はそれぞれ旋律として追えるようにし、同じ方向への密な並進を避ける。反行・斜行を用いると独立性を高められる。",
+      "facts": [
+        "反行は2声部が逆方向へ進むこと"
+      ]
+    },
+    {
+      "id": "counterpoint.imitation",
+      "category": "対位法",
+      "title": "模倣",
+      "domain": "対位法",
+      "summary": "ある声部の音型を別の声部が遅れて繰り返す技法。同度・異なる音高・変形での模倣があり、声部間の関係を明示できる。",
+      "facts": [
+        "カノンは厳密な模倣の持続"
+      ]
+    }
+  ],
+  "scales": {
+    "major": {
+      "label": "長音階",
+      "intervals": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        11
+      ]
+    },
+    "minor": {
+      "label": "自然短音階",
+      "intervals": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        10
+      ]
+    }
+  },
+  "harmony": {
+    "major": {
+      "degrees": {
+        "I": {
+          "root_degree": 0,
+          "quality": "major",
+          "function": "T",
+          "label": "主和音"
+        },
+        "ii": {
+          "root_degree": 1,
+          "quality": "minor",
+          "function": "SD",
+          "label": "下属和音系"
+        },
+        "iii": {
+          "root_degree": 2,
+          "quality": "minor",
+          "function": "T/D",
+          "label": "主和音と属和音の仲介"
+        },
+        "IV": {
+          "root_degree": 3,
+          "quality": "major",
+          "function": "SD",
+          "label": "下属和音"
+        },
+        "V": {
+          "root_degree": 4,
+          "quality": "major",
+          "function": "D",
+          "label": "属和音"
+        },
+        "vi": {
+          "root_degree": 5,
+          "quality": "minor",
+          "function": "T",
+          "label": "主和音の代理"
+        },
+        "vii°": {
+          "root_degree": 6,
+          "quality": "diminished",
+          "function": "D",
+          "label": "導音を持つ属和音系"
+        }
+      }
+    },
+    "minor": {
+      "degrees": {
+        "i": {
+          "root_degree": 0,
+          "quality": "minor",
+          "function": "T",
+          "label": "主和音"
+        },
+        "ii°": {
+          "root_degree": 1,
+          "quality": "diminished",
+          "function": "SD",
+          "label": "下属和音系"
+        },
+        "III": {
+          "root_degree": 2,
+          "quality": "major",
+          "function": "T",
+          "label": "主和音の代理"
+        },
+        "iv": {
+          "root_degree": 3,
+          "quality": "minor",
+          "function": "SD",
+          "label": "下属和音"
+        },
+        "v": {
+          "root_degree": 4,
+          "quality": "minor",
+          "function": "D",
+          "label": "自然短音階の属和音"
+        },
+        "VI": {
+          "root_degree": 5,
+          "quality": "major",
+          "function": "T",
+          "label": "主和音の代理"
+        },
+        "VII": {
+          "root_degree": 6,
+          "quality": "major",
+          "function": "D/SD",
+          "label": "下行への推進を持つ和音"
+        }
+      }
+    }
+  },
+  "transition_rules": [
+    {
+      "id": "rule.start-tonic-major",
+      "mode": "major",
+      "from": [
+        "START"
+      ],
+      "to": [
+        "I",
+        "vi",
+        "IV"
+      ],
+      "function_from": "START",
+      "function_to": "T/SD",
+      "reason_template": "{to} は {function} として始められます。最初に調の中心か、中心から離れる準備を置くと位置関係が分かりやすいためです。"
+    },
+    {
+      "id": "rule.tonic-to-subdominant",
+      "mode": "both",
+      "from": [
+        "I",
+        "i",
+        "vi",
+        "III",
+        "VI"
+      ],
+      "to": [
+        "IV",
+        "iv",
+        "ii",
+        "ii°"
+      ],
+      "function_from": "T",
+      "function_to": "SD",
+      "reason_template": "{to} は下属和音系です。主和音系の安定から一度離れ、次の属和音へ進む準備を作ります。"
+    },
+    {
+      "id": "rule.subdominant-to-dominant",
+      "mode": "both",
+      "from": [
+        "IV",
+        "iv",
+        "ii",
+        "ii°"
+      ],
+      "to": [
+        "V",
+        "v",
+        "vii°"
+      ],
+      "function_from": "SD",
+      "function_to": "D",
+      "reason_template": "{to} は属和音系です。下属和音系で作った準備を受け、主和音へ解決する緊張を作ります。"
+    },
+    {
+      "id": "rule.dominant-resolves-tonic",
+      "mode": "both",
+      "from": [
+        "V",
+        "v",
+        "vii°"
+      ],
+      "to": [
+        "I",
+        "i"
+      ],
+      "function_from": "D",
+      "function_to": "T",
+      "reason_template": "{to} は主和音です。属和音系の緊張を調の中心へ解決し、いちばん明確な帰着を作ります。"
+    },
+    {
+      "id": "rule.deceptive-cadence",
+      "mode": "major",
+      "from": [
+        "V",
+        "vii°"
+      ],
+      "to": [
+        "vi"
+      ],
+      "function_from": "D",
+      "function_to": "T代理",
+      "reason_template": "{to} は主和音の代理です。属和音から主和音への予想を一度だけ外し、偽終止として進行を続けられます。"
+    },
+    {
+      "id": "rule.tonic-prolongation",
+      "mode": "both",
+      "from": [
+        "I",
+        "i",
+        "vi",
+        "III",
+        "VI"
+      ],
+      "to": [
+        "I",
+        "i",
+        "vi",
+        "III",
+        "VI"
+      ],
+      "function_from": "T",
+      "function_to": "T",
+      "reason_template": "{to} も主和音系です。調の中心を保ったまま和音の色彩だけを変え、落ち着いた時間を延ばします。"
+    },
+    {
+      "id": "rule.plagal-motion",
+      "mode": "both",
+      "from": [
+        "IV",
+        "iv"
+      ],
+      "to": [
+        "I",
+        "i"
+      ],
+      "function_from": "SD",
+      "function_to": "T",
+      "reason_template": "{to} は主和音です。下属和音から直接戻る穏やかな終止で、属和音の強い緊張を通らない帰着になります。"
+    },
+    {
+      "id": "rule.circle-descending-fifth",
+      "mode": "both",
+      "from": [
+        "I",
+        "i",
+        "ii",
+        "ii°",
+        "iii",
+        "III",
+        "IV",
+        "iv",
+        "V",
+        "v",
+        "vi",
+        "VI",
+        "vii°",
+        "VII"
+      ],
+      "to": [
+        "IV",
+        "iv",
+        "V",
+        "v",
+        "vi",
+        "VI",
+        "vii°",
+        "VII",
+        "I",
+        "i",
+        "ii",
+        "ii°",
+        "iii",
+        "III"
+      ],
+      "function_from": "任意",
+      "function_to": "下行5度",
+      "reason_template": "{to} への根音進行は5度下行（または4度上行）です。根音が強い方向へ動くため、次の和音へ進む理由を作ります。"
+    }
+  ],
+  "note_pitch_classes": {
+    "C": 0,
+    "B#": 0,
+    "C#": 1,
+    "DB": 1,
+    "D": 2,
+    "D#": 3,
+    "EB": 3,
+    "E": 4,
+    "FB": 4,
+    "E#": 5,
+    "F": 5,
+    "F#": 6,
+    "GB": 6,
+    "G": 7,
+    "G#": 8,
+    "AB": 8,
+    "A": 9,
+    "A#": 10,
+    "BB": 10,
+    "B": 11,
+    "CB": 11
+  },
+  "chord_quality_offsets": {
+    "major": [
+      0,
+      4,
+      7
+    ],
+    "minor": [
+      0,
+      3,
+      7
+    ],
+    "diminished": [
+      0,
+      3,
+      6
+    ],
+    "augmented": [
+      0,
+      4,
+      8
+    ]
+  }
+}
